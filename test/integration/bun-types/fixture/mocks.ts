@@ -29,3 +29,6 @@ jest.fn<() => string>().mockResolvedValue("24");
 jest.fn().mockClear();
 jest.fn().mockReset();
 jest.fn().mockRejectedValueOnce(new Error());
+
+// jest.mock() is an alias for mock.module() and must accept (id, factory) args
+jest.mock("some-module", () => ({ value: 42 }));

@@ -93,6 +93,24 @@ declare module "bun:test" {
     function clearAllMocks(): void;
     function resetAllMocks(): void;
     function fn<T extends (...args: any[]) => any>(func?: T): Mock<T>;
+    /**
+     * Replace the module `id` with the return value of `factory`.
+     *
+     * This is an alias for `mock.module()`. Provided for Jest compatibility.
+     *
+     * @param id module ID to mock
+     * @param factory a function returning an object that will be used as the exports of the mocked module
+     *
+     * @example
+     * ```ts
+     * import { jest } from "bun:test";
+     *
+     * jest.mock("fs/promises", () => ({
+     *   readFile: () => Promise.resolve("hello world"),
+     * }));
+     * ```
+     */
+    function mock(id: string, factory: () => any): void | Promise<void>;
     function setSystemTime(now?: number | Date): void;
     function setTimeout(milliseconds: number): void;
     function useFakeTimers(options?: { now?: number | Date }): typeof vi;
